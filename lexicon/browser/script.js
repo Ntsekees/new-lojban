@@ -140,14 +140,7 @@ function run() {
 }
 
 function get_url_parameters() {
-	return window.location.search.substr(1).split('&').reduce(
-		function (map, item) {
-			var parts = item.split('=');
-			map[parts[0]] = parts[1];
-			return map;
-		},
-		{}
-	);
+	return Object.fromEntries(new URLSearchParams(window.location.search));
 }
 
 function setup_2(lexicon) {
